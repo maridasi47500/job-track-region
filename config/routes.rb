@@ -5,7 +5,11 @@ Rails.application.routes.draw do
   resources :data_types
   resources :liaisonoffrecvs
   resources :resumes
-  resources :joboffers
+  resources :joboffers do
+  member do
+  get "mescandidatures"
+  end
+  end
   resources :stays
   resources :periodes
   resources :entreprises

@@ -25,7 +25,7 @@ class LiaisonoffrecvsController < ApplicationController
 
     respond_to do |format|
       if @liaisonoffrecv.save
-        format.html { redirect_to @liaisonoffrecv, notice: "Liaisonoffrecv was successfully created." }
+        format.html { redirect_to mescandidatures_joboffer_path(@liaisonoffrecv.joboffer), notice: "Liaisonoffrecv was successfully created." }
         format.json { render :show, status: :created, location: @liaisonoffrecv }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -38,7 +38,7 @@ class LiaisonoffrecvsController < ApplicationController
   def update
     respond_to do |format|
       if @liaisonoffrecv.update(liaisonoffrecv_params)
-        format.html { redirect_to @liaisonoffrecv, notice: "Liaisonoffrecv was successfully updated.", status: :see_other }
+        format.html { redirect_to mescandidatures_joboffer_path(@liaisonoffrecv.joboffer), notice: "Liaisonoffrecv was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @liaisonoffrecv }
       else
         format.html { render :edit, status: :unprocessable_content }

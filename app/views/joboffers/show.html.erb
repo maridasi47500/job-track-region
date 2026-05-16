@@ -1,8 +1,27 @@
 <p style="color: green"><%= notice %></p>
 
 <%= render @joboffer %>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+<% Resume.where(user:current_user, region:@joboffer.periode.region).each do |resume| %>
+  <div class="col">
+    <div class="card">
+      <img src="..." class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title"><%=resume.title%></h5>
+        <p class="card-text"><%=resume.content%></p>
+        <p class="card-text">Postuler avec ce CV Formulaire</p>
+<%= render "liaisonoffrecvs/form", liaisonoffrecv: Liaisonoffrecv.new(resume: resume, joboffer: @joboffer) %>
+
+
+
+      </div>
+    </div>
+  </div>
+<%end%>
+</div>
 
 <div>
+  <%= link_to "Mes candidatures", mescandidatures_joboffer_path(@joboffer) %> |
   <%= link_to "Edit this joboffer", edit_joboffer_path(@joboffer) %> |
   <%= link_to "Back to joboffers", joboffers_path %>
 

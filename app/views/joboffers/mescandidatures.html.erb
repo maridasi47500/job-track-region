@@ -1,0 +1,21 @@
+<div class="row row-cols-1 row-cols-md-3 g-4">
+<% @joboffer.liaisonoffrecvs.each do |x| %>
+<%resume=x.resume%>
+  <div class="col">
+    <div class="card">
+      <img src="..." class="card-img-top" alt="...">
+      <div class="card-body">
+        <p class="card-text">status : <%=x.status%></p>
+        <p class="card-text">applied at : <%=x.applied_at%></p>
+        <h5 class="card-title"><%=resume.title%></h5>
+        <p class="card-text"><%=resume.content%></p>
+        <p class="card-text"><%=link_to "editer cette candidature", edit_liaisonoffrecv_path(x)%></p>
+
+
+
+      </div>
+    </div>
+  </div>
+<%end%>
+</div>
+

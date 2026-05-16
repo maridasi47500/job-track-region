@@ -1,12 +1,12 @@
 <div id="<%= dom_id job_board_url %>">
   <p>
     <strong>Region:</strong>
-    <%= job_board_url.region_id %>
+    <%= job_board_url.region.name %>
   </p>
 
   <p>
     <strong>Link:</strong>
-    <%= job_board_url.link %>
+    <%= link_to job_board_url.link, job_board_url.link, target: "_blank" %>
   </p>
 
 </div>

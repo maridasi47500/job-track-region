@@ -1,6 +1,16 @@
 <p style="color: green"><%= notice %></p>
 
 <%= render @periode %>
+<p>
+résumé de cette période:
+Il y a 
+<%=@periode.summary[:offers_count]%> offres d'emploi. Secteurs:
+<%summary=@periode.summary%>
+<%=summary[:sectors].to_sentence%>.
+Contrats : 
+<%=summary[:contracts].to_sentence%>. Villes : 
+<%=summary[:cities].to_sentence%>.
+</p>
 
 <div>
   <%= link_to "Edit this periode", edit_periode_path(@periode) %> |

@@ -1,6 +1,8 @@
 class JoboffersController < ApplicationController
-  before_action :set_joboffer, only: %i[ show edit update destroy ]
+  before_action :set_joboffer, only: %i[ show edit update destroy mescandidatures]
 
+  def mescandidatures
+  end
   # GET /joboffers or /joboffers.json
   def index
     @joboffers = Joboffer.all

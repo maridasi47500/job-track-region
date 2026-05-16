@@ -12,22 +12,20 @@
   <% end %>
 
   <div>
-    <%= form.label :joboffer_id, style: "display: block" %>
-    <%= form.text_field :joboffer_id %>
+    <%= form.hidden_field :joboffer_id %>
   </div>
 
   <div>
-    <%= form.label :resume_id, style: "display: block" %>
-    <%= form.text_field :resume_id %>
+    <%= form.hidden_field :resume_id %>
   </div>
 
   <div>
-    <%= form.label :status, style: "display: block" %>
+    <%= form.label :status, "status : pending, sent, rejected, interview", style: "display: block" %>
     <%= form.text_field :status %>
   </div>
 
   <div>
-    <%= form.label :requires_calendar_change, style: "display: block" %>
+    <%= form.label :requires_calendar_change, "Requires calendar change : il faut modifier tes dates de séjour dans cette application ou dans tes projets pour pouvoir postuler à ce job ou laisse la case vide si tu as déjà modifié des dates de séjour pour dire que tu seras dans la région pour cette offre d'emploi", style: "display: block" %>
     <%= form.checkbox :requires_calendar_change %>
   </div>
 
@@ -37,6 +35,6 @@
   </div>
 
   <div>
-    <%= form.submit %>
+    <%= form.submit "Postuler avec ce CV", class: "btn btn-primary" %>
   </div>
 <% end %>
