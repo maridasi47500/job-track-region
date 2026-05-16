@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @job_board_url %>
+
+<div>
+  <%= link_to "Edit this job board url", edit_job_board_url_path(@job_board_url) %> |
+  <%= link_to "Back to job board urls", job_board_urls_path %>
+
+  <%= button_to "Destroy this job board url", @job_board_url, method: :delete %>
+</div>

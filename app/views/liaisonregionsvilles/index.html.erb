@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Liaisonregionsvilles" %>
+
+<h1>Liaisonregionsvilles</h1>
+
+<div id="liaisonregionsvilles">
+  <% @liaisonregionsvilles.each do |liaisonregionsville| %>
+    <%= render liaisonregionsville %>
+    <p>
+      <%= link_to "Show this liaisonregionsville", liaisonregionsville %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New liaisonregionsville", new_liaisonregionsville_path %>

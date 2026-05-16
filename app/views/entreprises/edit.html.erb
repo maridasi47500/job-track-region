@@ -1,0 +1,12 @@
+<% content_for :title, "Editing entreprise" %>
+
+<h1>Editing entreprise</h1>
+
+<%= render "form", entreprise: @entreprise %>
+
+<br>
+
+<div>
+  <%= link_to "Show this entreprise", @entreprise %> |
+  <%= link_to "Back to entreprises", entreprises_path %>
+</div>

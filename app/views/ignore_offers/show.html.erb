@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @ignore_offer %>
+
+<div>
+  <%= link_to "Edit this ignore offer", edit_ignore_offer_path(@ignore_offer) %> |
+  <%= link_to "Back to ignore offers", ignore_offers_path %>
+
+  <%= button_to "Destroy this ignore offer", @ignore_offer, method: :delete %>
+</div>

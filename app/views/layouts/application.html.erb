@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Jobtrack Region" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <!--<%# Enable PWA manifest for installable apps (make sure to enable in config/routes_path %> too!) %>-->
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+<%if user_signed_in?%>
+<%= button_to "Log Out", destroy_user_session_path, method: :delete %>
+<%end%>
+<p>
+salut ! commence par ajouter quelques
+
+<%= link_to "secteurs", sectors_path %>
+, quelques 
+<%= link_to "métiers", metiers_path %>
+
+, quelques 
+<%= link_to "regions ", regions_path %>
+, quelques 
+<%= link_to "villes", villes_path %>
+à quelques régions, quelques 
+<%= link_to "entreprises", entreprises_path %>
+. Ensuite tu peux ajouter quelques 
+<%= link_to "type de donnée à modifier sur mon profil", data_types_path %>, et quelquelques 
+<%= link_to "périodes", periodes_path %>
+(exemple période du moi premier jour au dernier jour du mois ou une autre période).
+Ensuite tu peux ajouter quelques  dates de 
+<%= link_to "séjour", stays_path %>. Ajoute quelques 
+<%= link_to "job board url", job_board_urls_path %>.
+Tu peux ajouter quelques 
+<%= link_to "données  modifiées sur mon profil", modified_data_path %> LinkedIn, Facebook, etc. . 
+Si tu veux rester dans la région sans chercher d'emploi, ajoute quelque chose ici :
+
+<%= link_to "ignore job offers for a while", ignore_offers_path %>. Si tu veux postuler à des offres ajoute quelques 
+<%= link_to "offre d'emploi", joboffers_path %>
+puis quelques 
+<%= link_to "versions de mon CV", resumes_path %>.
+
+
+
+
+
+
+
+
+
+
+
+</p>
+
+    <%= yield %>
+  </body>
+</html>

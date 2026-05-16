@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @ville %>
+<p>ajoute la ville à une region
+<%= render "liaisonregionsvilles/form", liaisonregionsville: Liaisonregionsville.new(ville: @ville) %>
+</p>
+
+<div>
+  <%= link_to "Edit this ville", edit_ville_path(@ville) %> |
+  <%= link_to "Back to villes", villes_path %>
+
+  <%= button_to "Destroy this ville", @ville, method: :delete %>
+</div>

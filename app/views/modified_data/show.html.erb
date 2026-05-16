@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @modified_datum %>
+
+<div>
+  <%= link_to "Edit this modified datum", edit_modified_datum_path(@modified_datum) %> |
+  <%= link_to "Back to modified data", modified_data_path %>
+
+  <%= button_to "Destroy this modified datum", @modified_datum, method: :delete %>
+</div>

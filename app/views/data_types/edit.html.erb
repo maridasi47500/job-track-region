@@ -1,0 +1,12 @@
+<% content_for :title, "Editing data type" %>
+
+<h1>Editing data type</h1>
+
+<%= render "form", data_type: @data_type %>
+
+<br>
+
+<div>
+  <%= link_to "Show this data type", @data_type %> |
+  <%= link_to "Back to data types", data_types_path %>
+</div>

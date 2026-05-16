@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  company: one
+  periode: one
+  metier: one
+  sector: one
+  ville: one
+  title: MyString
+  description: MyText
+  salary_min: 1
+  salary_max: 1
+  contract_type: MyString
+  keywords: MyString
+  source_url: MyString
+
+two:
+  company: two
+  periode: two
+  metier: two
+  sector: two
+  ville: two
+  title: MyString
+  description: MyText
+  salary_min: 1
+  salary_max: 1
+  contract_type: MyString
+  keywords: MyString
+  source_url: MyString

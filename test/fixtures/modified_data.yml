@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  profile: MyString
+  data_type: one
+  valeur: MyString
+  expires_at: 2026-05-15 21:32:16
+
+two:
+  user: two
+  profile: MyString
+  data_type: two
+  valeur: MyString
+  expires_at: 2026-05-15 21:32:16

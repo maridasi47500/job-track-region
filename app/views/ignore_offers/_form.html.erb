@@ -1,0 +1,47 @@
+<%= form_with(model: ignore_offer) do |form| %>
+  <% if ignore_offer.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(ignore_offer.errors.count, "error") %> prohibited this ignore_offer from being saved:</h2>
+
+      <ul>
+        <% ignore_offer.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+
+    <%= form.hidden_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.label :region_id, style: "display: block" %>
+    <%= form.collection_select :region_id, Region.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :ignore, style: "display: block" %>
+    <%= form.checkbox :ignore %>
+  </div>
+
+  <div>
+    <%= form.label :start_date, style: "display: block" %>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, style: "display: block" %>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :reason, "raison : pourquoi tu ne cherches pas d'emploi en ce moment",  style: "display: block" %>
+    <%= form.text_field :reason %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

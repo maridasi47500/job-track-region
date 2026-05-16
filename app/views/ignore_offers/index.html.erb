@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Ignore offers" %>
+
+<h1>Ignore offers</h1>
+
+<div id="ignore_offers">
+  <% @ignore_offers.each do |ignore_offer| %>
+    <%= render ignore_offer %>
+    <p>
+      <%= link_to "Show this ignore offer", ignore_offer %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New ignore offer", new_ignore_offer_path %>

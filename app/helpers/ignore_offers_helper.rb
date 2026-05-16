@@ -1,0 +1,2 @@
+module IgnoreOffersHelper
+end

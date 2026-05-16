@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Job board urls" %>
+
+<h1>Job board urls</h1>
+
+<div id="job_board_urls">
+  <% @job_board_urls.each do |job_board_url| %>
+    <%= render job_board_url %>
+    <p>
+      <%= link_to "Show this job board url", job_board_url %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New job board url", new_job_board_url_path %>

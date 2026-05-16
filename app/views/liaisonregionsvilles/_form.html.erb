@@ -1,0 +1,27 @@
+<%= form_with(model: liaisonregionsville) do |form| %>
+  <% if liaisonregionsville.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(liaisonregionsville.errors.count, "error") %> prohibited this liaisonregionsville from being saved:</h2>
+
+      <ul>
+        <% liaisonregionsville.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :region_id, style: "display: block" %>
+    <%= form.collection_select :region_id, Region.all, :id, :name, prompt: true %>
+  </div>
+
+  <div>
+    <%= form.label :ville_id, style: "display: block" %>
+    <%= form.collection_select :ville_id, Ville.all, :id, :name, prompt: true %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

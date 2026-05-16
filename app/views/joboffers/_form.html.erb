@@ -1,0 +1,77 @@
+<%= form_with(model: joboffer) do |form| %>
+  <% if joboffer.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(joboffer.errors.count, "error") %> prohibited this joboffer from being saved:</h2>
+
+      <ul>
+        <% joboffer.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :entreprise_id, style: "display: block" %>
+    <%= form.collection_select :entreprise_id, Entreprise.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :periode_id, style: "display: block" %>
+    <%= form.collection_select :periode_id, Periode.all.nextperiode, :id, :myname %>
+  </div>
+
+  <div>
+    <%= form.label :metier_id, style: "display: block" %>
+    <%= form.collection_select :metier_id, Metier.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :sector_id, style: "display: block" %>
+    <%= form.collection_select :sector_id, Sector.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :ville_id, style: "display: block" %>
+    <%= form.collection_select :ville_id, Ville.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.textarea :description, style: "width: 100%;height: 200px;" %>
+  </div>
+
+  <div>
+    <%= form.label :salary_min, style: "display: block" %>
+    <%= form.number_field :salary_min %>
+  </div>
+
+  <div>
+    <%= form.label :salary_max, style: "display: block" %>
+    <%= form.number_field :salary_max %>
+  </div>
+
+  <div>
+    <%= form.label :contract_type, style: "display: block" %>
+    <%= form.select :contract_type, ["CDI", "CDD", "Intérim", "Stage"] %>
+  </div>
+
+  <div>
+    <%= form.label :keywords, style: "display: block" %>
+    <%= form.text_area :keywords %>
+  </div>
+
+  <div>
+    <%= form.label :source_url, style: "display: block" %>
+    <%= form.text_field :source_url %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

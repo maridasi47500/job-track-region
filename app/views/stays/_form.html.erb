@@ -1,0 +1,41 @@
+<%= form_with(model: stay) do |form| %>
+  <% if stay.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(stay.errors.count, "error") %> prohibited this stay from being saved:</h2>
+
+      <ul>
+        <% stay.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :periode_id, style: "display: block" %>
+    <%= form.collection_select :periode_id, Periode.nextperiode, :id, :myname %>
+  </div>
+
+  <div>
+    <%= form.label :start_date, style: "display: block" %>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, style: "display: block" %>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :location, style: "display: block" %>
+    <%= form.text_field :location %>
+  </div>
+
+  <div>
+    <%= form.hidden_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

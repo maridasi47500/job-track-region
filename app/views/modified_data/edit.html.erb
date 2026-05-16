@@ -1,0 +1,12 @@
+<% content_for :title, "Editing modified datum" %>
+
+<h1>Editing modified datum</h1>
+
+<%= render "form", modified_datum: @modified_datum %>
+
+<br>
+
+<div>
+  <%= link_to "Show this modified datum", @modified_datum %> |
+  <%= link_to "Back to modified data", modified_data_path %>
+</div>

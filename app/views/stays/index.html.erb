@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Stays" %>
+
+<h1>Stays</h1>
+
+<div id="stays">
+  <% @stays.each do |stay| %>
+    <%= render stay %>
+    <p>
+      <%= link_to "Show this stay", stay %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New stay", new_stay_path %>

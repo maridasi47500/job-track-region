@@ -1,0 +1,12 @@
+<% content_for :title, "Editing job board url" %>
+
+<h1>Editing job board url</h1>
+
+<%= render "form", job_board_url: @job_board_url %>
+
+<br>
+
+<div>
+  <%= link_to "Show this job board url", @job_board_url %> |
+  <%= link_to "Back to job board urls", job_board_urls_path %>
+</div>

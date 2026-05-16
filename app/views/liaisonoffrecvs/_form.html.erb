@@ -1,0 +1,42 @@
+<%= form_with(model: liaisonoffrecv) do |form| %>
+  <% if liaisonoffrecv.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(liaisonoffrecv.errors.count, "error") %> prohibited this liaisonoffrecv from being saved:</h2>
+
+      <ul>
+        <% liaisonoffrecv.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :joboffer_id, style: "display: block" %>
+    <%= form.text_field :joboffer_id %>
+  </div>
+
+  <div>
+    <%= form.label :resume_id, style: "display: block" %>
+    <%= form.text_field :resume_id %>
+  </div>
+
+  <div>
+    <%= form.label :status, style: "display: block" %>
+    <%= form.text_field :status %>
+  </div>
+
+  <div>
+    <%= form.label :requires_calendar_change, style: "display: block" %>
+    <%= form.checkbox :requires_calendar_change %>
+  </div>
+
+  <div>
+    <%= form.label :applied_at, style: "display: block" %>
+    <%= form.datetime_field :applied_at %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

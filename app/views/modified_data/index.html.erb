@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Modified data" %>
+
+<h1>Modified data</h1>
+
+<div id="modified_data">
+  <% @modified_data.each do |modified_datum| %>
+    <%= render modified_datum %>
+    <p>
+      <%= link_to "Show this modified datum", modified_datum %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New modified datum", new_modified_datum_path %>

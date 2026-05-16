@@ -1,0 +1,41 @@
+<%= form_with(model: modified_datum) do |form| %>
+  <% if modified_datum.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(modified_datum.errors.count, "error") %> prohibited this modified_datum from being saved:</h2>
+
+      <ul>
+        <% modified_datum.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.hidden_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.label :profile, "Profile : facebook, linkedIn, etc", style: "display: block" %>
+    <%= form.text_field :profile %>
+  </div>
+
+  <div>
+    <%= form.label :data_type_id, style: "display: block" %>
+    <%= form.collection_select :data_type_id, DataType.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :valeur, style: "display: block" %>
+    <%= form.text_field :valeur %>
+  </div>
+
+  <div>
+    <%= form.label :expires_at, style: "display: block" %>
+    <%= form.datetime_field :expires_at %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

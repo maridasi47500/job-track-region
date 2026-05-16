@@ -1,0 +1,51 @@
+<%= form_with(model: resume) do |form| %>
+  <% if resume.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(resume.errors.count, "error") %> prohibited this resume from being saved:</h2>
+
+      <ul>
+        <% resume.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.hidden_field :user_id %>
+  </div>
+
+  <div>
+    <%= form.label :region_id, style: "display: block" %>
+    <%= form.collection_select :region_id, Region.all, :id, :name %>
+  </div>
+
+  <div>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :target_job_name, style: "display: block" %>
+    <%= form.text_field :target_job_name %>
+  </div>
+
+  <div>
+    <%= form.label :target_salary, style: "display: block" %>
+    <%= form.number_field :target_salary %>
+  </div>
+
+  <div>
+    <%= form.label :keywords, style: "display: block" %>
+    <%= form.textarea :keywords %>
+  </div>
+
+  <div>
+    <%= form.label :content, style: "display: block" %>
+    <%= form.textarea :content, style: "width: 100%; height: 100px;" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

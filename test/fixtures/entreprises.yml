@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  ville: one
+  sector: one
+  website: MyString
+
+two:
+  name: MyString
+  ville: two
+  sector: two
+  website: MyString

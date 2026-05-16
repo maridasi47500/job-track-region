@@ -1,0 +1,11 @@
+<% content_for :title, "New stay" %>
+
+<h1>New stay</h1>
+
+<%= render "form", stay: @stay %>
+
+<br>
+
+<div>
+  <%= link_to "Back to stays", stays_path %>
+</div>
